@@ -1,0 +1,18 @@
+services:
+  swasthyavaani:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: ${DB_PATH:-/app/data/swasthya.db}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+      DEMO_EMAIL: ${DEMO_EMAIL:-worker@swasthya.demo}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-Demo@1234}
+      CONTACT_PHONE: ${CONTACT_PHONE:-+91 00000 00000}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-}
+    volumes:
+      - swasthyavaani_data:/app/data
+
+volumes:
+  swasthyavaani_data:
